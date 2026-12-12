@@ -27,5 +27,32 @@ router.route('/write')
     }
 });
 
+// 리스트 페이지
+router.route('/list{/*page}') //선택적 파라미터로 page 값 받기
+.get{async (req,res)=>{
+    let page = req.params.page  || 0; //page가 없으면 0
+    //db 연결
+    let dbConn = require('../db/dbConnect');
+    //전체 글의 수 확인
+    let totalCount = 0; // 전체 글 수
+    let pageCount = 5; // 페이지당 글 수
+    let totalPage = 0; // 전체 페이지 수
+    let offset = 0; // 페이지의 첫 글의 위치
+    try{
+        let sql = 'select count(*) as cnt from board'; //전체 레코드 수 조회
+        let [results] = await dbConn.query(sql);
+        totalCount = results[0].cnt;
+        totalPage = Math.ceil(totalCount/pageCount);
+        if (page < 0) page = 0;
+        if (page >= totalPage) page = totalPage-1;
+        offset = page * pageCount;
+    } catch (err) {
+        console.error('전체 글 개수 조회 오류:', err);
+        return res.staus(400).send('게시판 목록 조회 오류');
+
+    }
+
+}};
+
 // 모듈 내보내기
 module.exports = router;
