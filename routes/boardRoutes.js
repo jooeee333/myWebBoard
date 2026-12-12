@@ -48,7 +48,7 @@ router.route('/list{/*page}') //선택적 파라미터로 page 값 받기
         offset = page * pageCount;
     } catch (err) {
         console.error('전체 글 개수 조회 오류:', err);
-        return res.staus(400).send('게시판 목록 조회 오류');
+        return res.status(400).send('게시판 목록 조회 오류');
 
     }
     //해당 페이지의 글 목록 조회
@@ -57,7 +57,7 @@ router.route('/list{/*page}') //선택적 파라미터로 page 값 받기
         let [rows] = await dbConn.query(sql);
         return res.render('list', {rows: rows, page: page, totalPage: totalPage});
     } catch (err){
-        console.error('${page} 페이지 글목록 조회 오류:', err);
+        console.error(`${page} 페이지 글목록 조회 오류:`, err);
         return res.status(400).send('게시판 목록 조회 오류');
     }
 
