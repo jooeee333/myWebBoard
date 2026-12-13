@@ -132,6 +132,28 @@ let dbConn = require("../db/dbConnect");
         console.error('update 쿼리 오류:', err);
         return res.render('edit_res', {error: true});
     }
+});
+
+// 글 삭제
+router.route('/del/:idx')
+.get((req, res) => {
+    let idx = req.params.idx;
+    return res.render('del', {idx: idx});
 })
+.post(async(req, res) => {
+    let idx = req.params.idx;
+    //db 연결
+    let dbConn = require('../db/dbConnect')
+    try{
+        let sql = `delete from board where idx = ${idx}`;
+        let [results] = await dbConn.query(sql);
+        return res.render('del_res', {error: false})
+    }catch(err) {
+        console.error('delete 쿼리 오류:', err);
+        return res.render('del_res', {error: true});
+    }
+
+});
+
 // 모듈 내보내기
 module.exports = router;
