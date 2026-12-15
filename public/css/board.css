@@ -1,0 +1,78 @@
+body {
+    font-family: Arial, sans-serif;
+    max-width: 950px;
+    margin: 40px auto;
+    padding: 0 20px;
+    background-color: #f5f9ff;
+}
+
+h1 {
+    text-align: center;
+    color: #334155;
+    margin-bottom: 25px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+table:first-of-type {
+    background-color: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    margin-top: 15px;
+}
+
+th {
+    background-color: #dbeafe;
+    color: #334155;
+    padding: 16px;
+    font-size: 16px;
+}
+
+td {
+    text-align: center;
+    padding: 15px;
+}
+
+table:first-of-type td {
+    border-bottom: 1px solid #e5e7eb;
+    color: #475569;
+}
+
+table:first-of-type tr:hover {
+    background-color: #edf6ff;
+    transition: background-color 0.2s;
+}
+
+table:first-of-type td a {
+    text-decoration: none;
+    color: #334155;
+    font-weight: bold;
+}
+
+table:first-of-type td a:hover {
+    color: #528dcc;
+    text-decoration: underline;
+}
+
+table:first-of-type td:nth-child(3) {
+    text-align: left;
+    width: 40%;
+    overflow-wrap: anywhere;
+}
+
+table:first-of-type td:nth-child(4) {
+    font-size: 14px;
+    color: #64748b;
+}
+
+table:last-of-type {
+    margin-top: 15px;
+}
+
+.write-area {
+    text-align: right;
+}
