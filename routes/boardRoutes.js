@@ -20,7 +20,7 @@ router.route('/write')
         let sql = `insert into board values(NULL, '${userid}', '${title}', '${content}', 0, now(), '')`;
         let [results] = await dbConn.query(sql);
         console.log('글쓰기 성공:', results);
-        return res.render('write_res', { error: false });
+        return res.redirect('/board/list');
     } catch(err){
         console.error('쿼리 실행 오류:', err);
         return res.status(400).send('쿼리 실행 오류');
