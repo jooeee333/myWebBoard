@@ -1,0 +1,47 @@
+<section class="comment-section" data-board-idx="<%= row.idx %>">
+
+    <div class="comment-heading">
+        <h2>
+            댓글
+            <span id="comment-count">0</span>개
+        </h2>
+    </div>
+
+    <div id="comment-list" aria-live="polite">
+        <p class="comment-empty">댓글을 불러오는 중입니다.</p>
+    </div>
+
+    <div class="comment-write">
+
+        <h3>댓글 작성</h3>
+
+        <div class="comment-login-user">
+            <%= loginUserid %>
+        </div>
+
+        <form id="comment-form">
+
+            <textarea
+                id="comment-content"
+                name="content"
+                rows="4"
+                maxlength="2000"
+                placeholder="댓글을 입력해주세요."
+                aria-label="댓글 내용"
+                required></textarea>
+
+            <div class="comment-submit-area">
+
+                <button type="submit" class="btn-3d blue">
+                    댓글 등록
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</section>
+
+<script src="/js/comment.js" defer></script>
