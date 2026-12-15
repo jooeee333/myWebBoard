@@ -23,7 +23,8 @@
         <tr>
             <td><%= row.idx %></td>
             <td><%= row.userid %></td>
-            <td><a href="/board/view/<%= row.idx %>"><%= row.title %></a></td>
+            <!--목록 페이지 번호를 URL 뒤에 붙여서 전달하기-->
+            <td><a href="/board/view/<%= row.idx %>?page=<%= page %>"><%= row.title %></a></td>
             <td><%= row.reg_date %></td>
             <td><%= row.hit %></td>
         </tr>

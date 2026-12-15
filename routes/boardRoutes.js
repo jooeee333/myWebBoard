@@ -71,6 +71,13 @@ router.route('/view/:idx')
     // 글번호 파라미터 받기
     let idx = req.params.idx;
 
+    // 원래 목록 페이지 번호 받음
+    let page = Number(req.query.page ?? 0);
+
+    if (!Number.isSafeInteger(page) || page < 0) {
+        page = 0;
+    }
+
     //db 연결
     let dbConn = require('../db/dbConnect');
 
@@ -86,9 +93,12 @@ router.route('/view/:idx')
         if (rows.length == 0) return res.status(400).send('글이 존재하지 않습니다.');
         // 개행 처리
         rows[0].content = nl2br(rows[0].content);
-
-        return res.render('view', {row: rows[0]});
-    } catch(err) {
+        //게시글 정보와 원래 목록 페이지 번호 전달하기
+         return res.render('view', {
+            row: rows[0],
+            page: page
+        });
+     } catch(err) {
         console.error(`${idx} 번호글 조회 오류:`, err);
         res.status(400).send('글 조회 오류');
     }
