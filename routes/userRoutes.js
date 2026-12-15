@@ -64,7 +64,8 @@ router.route('/login')
         // 세션에 사용자 정보 저장
         req.session.userid = userid;
         req.session.name = name;
-        return res.render('login_res', {error: false, name: name});
+        // 게시판 목록으로 연결함
+        return res.redirect('/board/list');
     } catch(err) {
         console.error('select 쿼리 실행 오류 발생:', err);
         return res.status(400).send('쿼리 실행 오류');
