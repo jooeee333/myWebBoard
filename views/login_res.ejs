@@ -4,15 +4,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>로그인</title>
+    <link rel="stylesheet" href="/css/button.css">
 </head>
 <body>
     <h1>로그인</h1>
     <% if(error) { %>
         <p><%= msg %></p>
-        <button onclick="history.go(-1);">이전으로</button>
+        <button class="btn-3d yellow" onclick="history.go(-1);">이전으로</button>
     <% } else { %>
         <p><%= name %>님 접속을 환영합니다!</p>
-        <button onclick="location.href='/users/info'">정보 보기</button>
+        <button class="btn-3d cyan" onclick="location.href='/users/info'">정보 보기</button>
     <% } %>
 </body>
 </html>

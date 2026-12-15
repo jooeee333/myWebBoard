@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>글수정</title>
+    <link rel="stylesheet" href="/css/button.css">
 </head>
 <body>
     <h1>글수정</h1>
@@ -22,8 +23,8 @@
                 <td><textarea name="content" rows="10" cols="30" required><%=row.content%></textarea></td>
             </tr>
             <tr>
-                <td colspan="2"><input type="reset" value="취소" onclick="history.go(-1)"> 
-                     <input type="submit" value="글수정"></td>
+                <td colspan="2"><input type="reset" class="btn-3d yellow" value="취소" onclick="history.go(-1)"> 
+                     <input type="submit" class="btn-3d purple" value="글수정"></td>
             </tr>
         </table>
     </form>

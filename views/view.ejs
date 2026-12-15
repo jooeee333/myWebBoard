@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>글보기</title>
+    <link rel="stylesheet" href="/css/button.css">
 </head>
 <body>
     <h1>글보기</h1>
@@ -36,10 +37,10 @@
 
             <tr>
                 <td>
-                    <a href="/board/edit/<%=row.idx%>">[수정]</a>
+                    <a href="/board/edit/<%=row.idx%>" class="btn-3d purple">[수정]</a>
                 </td>
                 <td>
-                    <a href="/board/del/<%=row.idx%>">[삭제]</a>
+                    <a href="/board/del/<%=row.idx%>" class="btn-3d red">[삭제]</a>
                 </td>
             </tr>
 
@@ -47,7 +48,7 @@
             <tr>
                 <td colspan="2">
                     <!--원래 목록 페이지로 돌아감-->
-                    <a href="/board/list/<%= page %>">글목록</a>
+                    <a href="/board/list/<%= page %>" class="btn-3d cyan">글목록</a>
                 </td>
             </tr>
 

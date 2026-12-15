@@ -4,11 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>게시판</title>
+    <link rel="stylesheet" href="/css/button.css">
 </head>
 <body>
     <h1>게시판</h1>
     <!--글쓰기 페이지와 연결함-->
-    <a href="/board/write">[글쓰기]</a>
+    <a href="/board/write" class="btn-3d green">[글쓰기]</a>
     <table>
         <tr>
             <th>번호</th>
@@ -38,7 +39,7 @@
         <tr>
             <td width="33%">
                 <% if(prev >= 0 ){ %>
-                <a href="/board/list/<%=prev%>">[이전]</a>
+                <a href="/board/list/<%=prev%>" class="btn-3d cyan">[이전]</a>
                 <% } %> 
             </td>
             <td>
@@ -46,7 +47,7 @@
             </td>
             <td width="33%">
                 <% if(next < totalPage ){ %>
-                <a href="/board/list/<%=next%>">[다음]</a>
+                <a href="/board/list/<%=next%>" class="btn-3d cyan">[다음]</a>
                 <% } %>
             </td>
             

@@ -4,15 +4,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>글쓰기</title>
+    <link rel="stylesheet" href="/css/button.css">
 </head>
 <body>
     <h1>글쓰기</h1>
     <% if(error) { %>
         <p>글등록 오류입니다.</p>
-        <button onclick="history.go(-1);">이전으로</button>
+        <button class="btn-3d yellow" onclick="history.go(-1);">이전으로</button>
     <% } else { %>
         <p>글이 정상적으로 등록되었습니다.</p>
-        <button onclick="location.href='/board/list'">글목록</button>
+        <button class="btn-3d cyan" onclick="location.href='/board/list'">글목록</button>
     <% } %>
 </body>
 </html>
