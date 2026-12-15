@@ -12,10 +12,7 @@ const app = express();
 // 포트 설정
 const PORT = Number(process.env.PORT) || 3000;
 
-app.get('/', (req,res) => {
-    res.status(200);
-    res.send('myWebBoard');
-});
+
 
 // 뷰 엔진 설정
 app.set('view engine', 'ejs');
@@ -38,6 +35,19 @@ app.use(session({
         maxAge: 1000*60*24 // 쿠키 유효기간을 하루로 유지하기 위한 값
     }
 }));
+
+// 메인 페이지
+app.get('/', (req, res) => {
+
+    // 로그인하지 않았을 때
+    if (!req.session.userid) {
+        return res.redirect('/users/login');
+    }
+
+    // 로그인했을때
+    return res.redirect('/board/list');
+
+});
 
 // 라우터 미들웨어 등록
 app.use('/users', require('./routes/userRoutes'));
