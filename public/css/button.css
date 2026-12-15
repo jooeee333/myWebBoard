@@ -122,3 +122,19 @@
     --btn-shadow: #C9A936;
     color: #594A17;
 }
+
+.logout-area {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    margin: 10px 20px;
+}
+
+.logout-area form {
+    margin: 0;
+}
+
+.logout-area .btn-3d {
+    font-size: 14px;
+    padding: 10px 20px;
+}
