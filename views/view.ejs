@@ -26,11 +26,14 @@
             </tr>
             <tr>
                 <td>내용:</td>
-                <!-- html 출력 하려면  %= 대신에 %- 를 사용해야함-->
-                <td><%- row.content %></td>
+                <!-- 작성한 내용의 줄바꿈 유지 -->
+                <td style="white-space: pre-wrap;"><%= row.content %></td>
             </tr>
         </table>
         <table>
+            <!-- 게시글 작성자와 로그인한 사용자가 같을 때 -->
+            <% if (row.userid === loginUserid) { %>
+
             <tr>
                 <td>
                     <a href="/board/edit/<%=row.idx%>">[수정]</a>
@@ -39,6 +42,8 @@
                     <a href="/board/del/<%=row.idx%>">[삭제]</a>
                 </td>
             </tr>
+
+            <% } %>
             <tr>
                 <td colspan="2">
                     <!--원래 목록 페이지로 돌아감-->
@@ -46,7 +51,7 @@
                 </td>
             </tr>
 
-
+            
         </table>
         
 </body>

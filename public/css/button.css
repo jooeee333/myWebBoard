@@ -1,0 +1,124 @@
+/* ====================================== */
+/* 3D 버튼 공통 디자인 */
+/* ====================================== */
+
+.btn-3d {
+    /* 버튼 기본 설정 */
+    position: relative;
+    display: inline-block;
+
+    /* 글자 설정 */
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: bold;
+    color: white;
+    text-align: center;
+    text-decoration: none;
+
+    /* 버튼 크기 및 여백 */
+    padding: 12px 25px;
+    margin: 8px 5px 15px;
+
+    /* 테두리 설정 */
+    border: none;
+    border-radius: 6px;
+
+    /* 마우스 설정 */
+    cursor: pointer;
+
+    /* 버튼 기본 모양 제거 */
+    appearance: none;
+
+    /* 입체적인 그림자 */
+    background-color: var(--btn-color);
+
+    box-shadow:
+        0 0 0 1px rgba(0, 0, 0, 0.12) inset,
+        0 0 0 2px rgba(255, 255, 255, 0.15) inset,
+        0 6px 0 var(--btn-shadow),
+        0 7px 0 rgba(0, 0, 0, 0.25),
+        0 9px 5px rgba(0, 0, 0, 0.15);
+
+    /* 애니메이션 효과 */
+    transition: transform 0.1s,
+                box-shadow 0.1s,
+                filter 0.2s;
+}
+
+
+/* ====================================== */
+/* 마우스를 올렸을 때 */
+/* ====================================== */
+
+.btn-3d:hover {
+    filter: brightness(0.96);
+}
+
+
+/* ====================================== */
+/* 버튼을 클릭했을 때 */
+/* ====================================== */
+
+.btn-3d:active {
+    transform: translateY(6px);
+
+    box-shadow:
+        0 0 0 1px rgba(0, 0, 0, 0.15) inset,
+        0 1px 0 var(--btn-shadow),
+        0 2px 3px rgba(0, 0, 0, 0.15);
+}
+
+
+/* 키보드로 버튼을 선택했을 때 */
+
+.btn-3d:focus-visible {
+    outline: 3px solid #334155;
+    outline-offset: 4px;
+}
+
+
+/* ====================================== */
+/* 버튼 색상 설정 */
+/* ====================================== */
+
+/* 파란색 버튼 */
+.btn-3d.blue {
+    --btn-color: #6DA2D9;
+    --btn-shadow: #467DB5;
+}
+
+
+/* 초록색 버튼 */
+.btn-3d.green {
+    --btn-color: #82C8A0;
+    --btn-shadow: #50A173;
+}
+
+
+/* 빨간색 버튼 */
+.btn-3d.red {
+    --btn-color: #E74C3C;
+    --btn-shadow: #B83226;
+}
+
+
+/* 보라색 버튼 */
+.btn-3d.purple {
+    --btn-color: #CB99C5;
+    --btn-shadow: #A76CA0;
+}
+
+
+/* 하늘색 버튼 */
+.btn-3d.cyan {
+    --btn-color: #7FCCDE;
+    --btn-shadow: #4CA3B7;
+}
+
+
+/* 노란색 버튼 */
+.btn-3d.yellow {
+    --btn-color: #F0D264;
+    --btn-shadow: #C9A936;
+    color: #594A17;
+}

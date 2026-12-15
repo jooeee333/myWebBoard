@@ -4,6 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>로그인</title>
+    <!-- 외부 스타일 시트 연결 -->
+    <link rel="stylesheet" href="/css/button.css">
 </head>
 <body>
     <h1>로그인</h1>
@@ -16,13 +18,22 @@
             <tr>
                 <td>암호</td>
                 <td><input type="password" name="passwd" placeholder="사용할 암호 입력" required></td>
-            </tr>
             <tr>
-                <td colspan="2"><input type="reset" value="초기화"> <input type="submit" value="로그인"></td>
+                <td colspan="2">
+
+                    <input type="reset"
+                        class="btn-3d yellow"
+                        value="초기화">
+
+                    <input type="submit"
+                        class="btn-3d blue"
+                        value="로그인">
+
+                </td>
             </tr>
         </table>
     </form>
-         <a href="/users/reg">회원가입</a>
+         <a href="/users/reg" class="btn-3d green">회원가입</a>
 
 </body>
 </html>
